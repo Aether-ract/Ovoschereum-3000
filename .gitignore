@@ -1,0 +1,18 @@
+# Локальные артефакты сборки
+/build/
+/llama-build/
+/android.jar
+*.idsig
+
+# Ключ подписи и результаты операций — никогда не коммитить
+/release.keystore
+*.keystore
+*.jks
+*.gguf
+*.part
+*.log
+
+# Тестовые классы и локальные превью
+/test/classes/
+/icon_*_preview.png
+.DS_Store

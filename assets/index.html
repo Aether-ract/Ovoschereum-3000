@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#070a10">
+<title>Овощериум 3000</title>
+<style>
+:root{
+  --bg:#070a10; --bg2:#0b111b; --card:#0e1520; --card2:#111b29;
+  --line:#263449; --line2:#33465f; --text:#eef7e6; --muted:#8fa1b6;
+  --lime:#c6ff3d; --lime2:#9ee62a; --orange:#ff8a3d; --red:#ff4d6d;
+  --cyan:#43d9ff; --yellow:#ffe45e; --purple:#c38bff;
+  --hard:#020407;
+  --font:"Trebuchet MS","Segoe UI",Arial,sans-serif;
+  --display:Impact,Haettenschweiler,"Arial Narrow Bold","Trebuchet MS",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{
+  margin:0;background:
+    radial-gradient(900px 500px at 50% -120px, rgba(198,255,61,.13), transparent 70%),
+    radial-gradient(700px 500px at 100% 30%, rgba(67,217,255,.06), transparent 70%),
+    radial-gradient(700px 500px at 0% 70%, rgba(255,138,61,.06), transparent 70%),
+    var(--bg);
+  color:var(--text);font-family:var(--font);overflow-x:hidden;
+  min-height:100vh;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.38;
+  background-image:linear-gradient(rgba(120,160,200,.055) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(120,160,200,.055) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,#000 0%,#000 65%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 65%,transparent 100%);
+}
+body:after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.08;
+  background:repeating-linear-gradient(to bottom,transparent 0 3px,rgba(0,0,0,.6) 3px 4px);
+}
+.shell{position:relative;z-index:2;max-width:780px;margin:0 auto;padding:14px 14px calc(54px + env(safe-area-inset-bottom))}
+.floaties{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.floaties span{position:absolute;font-size:26px;opacity:.16;animation:floaty 12s ease-in-out infinite;filter:saturate(.8)}
+.floaties span:nth-child(1){left:6%;top:22%;animation-delay:-2s}
+.floaties span:nth-child(2){right:7%;top:15%;animation-delay:-6s}
+.floaties span:nth-child(3){left:12%;top:63%;animation-delay:-4s}
+.floaties span:nth-child(4){right:10%;top:58%;animation-delay:-8s}
+.floaties span:nth-child(5){left:46%;top:8%;animation-delay:-5s;font-size:20px}
+.floaties span:nth-child(6){right:24%;top:82%;animation-delay:-1s;font-size:20px}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-22px) rotate(8deg)}}
+
+.hero{padding:4px 2px 12px;text-align:center;position:relative}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:#0b111a;color:var(--muted);
+  font-size:10px;font-weight:800;letter-spacing:.8px;padding:6px 9px;border-radius:999px;text-transform:uppercase}
+.badge.warn{border-color:rgba(255,77,109,.5);color:#ff9caf;background:rgba(255,77,109,.08)}
+.badge.ok{border-color:rgba(198,255,61,.4);color:var(--lime);background:rgba(198,255,61,.06)}
+.badge.cyan{border-color:rgba(67,217,255,.35);color:var(--cyan);background:rgba(67,217,255,.06)}
+h1{
+  margin:4px 0 2px;font-family:var(--display);font-weight:900;line-height:.86;
+  font-size:clamp(40px,12vw,82px);letter-spacing:-1.5px;color:#f6ffe9;white-space:nowrap;max-width:100%;
+  text-shadow:0 5px 0 #1a2a0a,0 9px 0 var(--hard),0 0 30px rgba(198,255,61,.16);
+  transform:rotate(-1.2deg);
+}
+h1 .num{display:block;color:var(--lime);font-size:.62em;letter-spacing:3px;text-shadow:0 5px 0 #24370c,0 8px 0 var(--hard)}
+.tagline{margin:12px auto 0;max-width:620px;color:#c6d3e0;font-size:14px;line-height:1.5}
+.tagline b{color:var(--lime)}
+.hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:13px}
+.mascot-row{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px 0 4px;position:relative}
+.mascot{
+  font-size:clamp(70px,20vw,104px);line-height:1;filter:drop-shadow(0 10px 0 rgba(0,0,0,.6));
+  animation:bob 2.8s ease-in-out infinite;transform-origin:50% 80%;position:relative;
+}
+.mascot.veg{animation:vegshake 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes vegshake{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(5deg) scale(1.03)}}
+.speech{
+  position:relative;max-width:250px;background:#f6ffe9;color:#101720;border:2px solid #0a0e14;border-radius:16px;
+  padding:10px 12px;font-weight:800;font-size:13px;line-height:1.3;text-align:left;
+  box-shadow:0 5px 0 #000;transform:rotate(1.2deg);transition:opacity .2s;
+}
+.speech:before{content:"";position:absolute;left:-9px;top:22px;width:14px;height:14px;background:#f6ffe9;
+  border-left:2px solid #0a0e14;border-bottom:2px solid #0a0e14;transform:rotate(45deg)}
+.speech.flip{opacity:.25}
+.marquee{margin:18px -14px 0;border-top:1px dashed #2c3c50;border-bottom:1px dashed #2c3c50;background:rgba(3,7,12,.7);overflow:hidden}
+.marquee-track{display:flex;width:max-content;animation:marquee 28s linear infinite;padding:7px 0}
+.marquee-track span{white-space:nowrap;font-size:10px;letter-spacing:1px;font-weight:800;color:#91a5ba;padding-right:28px}
+.marquee-track b{color:var(--orange)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0 4px}
+.pipe{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 3px;border:1px solid var(--line);
+  border-radius:12px;background:#0a1018;color:#5f7388;font-size:9px;font-weight:900;letter-spacing:.4px;text-transform:uppercase}
+.pipe .dot{width:9px;height:9px;border-radius:50%;background:#2a3a4d;box-shadow:inset 0 0 0 2px #0a1018}
+.pipe.done{border-color:rgba(198,255,61,.38);color:#d8f5a1}
+.pipe.done .dot{background:var(--lime);box-shadow:0 0 10px rgba(198,255,61,.7)}
+.pipe.active{border-color:var(--orange);color:#ffd0b0;background:rgba(255,138,61,.07)}
+.pipe.active .dot{background:var(--orange);box-shadow:0 0 10px rgba(255,138,61,.8)}
+
+.card{
+  position:relative;margin:16px 0;padding:16px;border:2px solid var(--line);border-radius:22px;
+  background:linear-gradient(180deg,var(--card2),var(--card));
+  box-shadow:0 7px 0 #02050a,inset 0 1px 0 rgba(255,255,255,.035);
+}
+.card.locked{opacity:.62;filter:saturate(.6)}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.card-num{font-family:var(--display);font-size:36px;line-height:.8;color:transparent;-webkit-text-stroke:1.5px #3a4d66;letter-spacing:1px;min-width:44px}
+.card h2{font-family:var(--display);font-size:26px;letter-spacing:.7px;line-height:1;margin:1px 0;color:#f2ffe4;flex:1;min-width:0}
+.card-sub{color:var(--muted);font-size:12.5px;line-height:1.5;margin:0 0 10px 54px}
+.card-head .pill{margin-left:auto}
+.pill{display:inline-flex;align-items:center;border:1px solid var(--line2);background:#080d14;border-radius:999px;
+  padding:5px 9px;font-size:9px;font-weight:900;letter-spacing:.6px;color:#9cb0c6;white-space:nowrap}
+.pill.lime{border-color:rgba(198,255,61,.4);color:var(--lime);background:rgba(198,255,61,.06)}
+.pill.orange{border-color:rgba(255,138,61,.4);color:#ffb27e;background:rgba(255,138,61,.06)}
+.pill.red{border-color:rgba(255,77,109,.4);color:#ff9caf;background:rgba(255,77,109,.06)}
+
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:2px solid #000;
+  border-radius:15px;padding:14px 16px;font-family:var(--font);font-size:14px;font-weight:900;letter-spacing:.5px;
+  text-transform:uppercase;color:#0a0f08;background:var(--lime);box-shadow:0 5px 0 #000,inset 0 1px 0 rgba(255,255,255,.5);
+  cursor:pointer;transition:transform .08s,box-shadow .08s,opacity .2s;margin-top:12px;user-select:none;
+}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #000}
+.btn.orange{background:var(--orange);color:#1a0a02}
+.btn.red{background:var(--red);color:#20040a}
+.btn.cyan{background:var(--cyan);color:#031018}
+.btn.ghost{background:#0a111a;color:#b9c9da;border-color:var(--line2);box-shadow:0 4px 0 #000}
+.btn.small{width:auto;padding:10px 13px;font-size:11px;border-radius:12px;margin-top:0}
+.btn:disabled{opacity:.36;pointer-events:none;filter:grayscale(.7)}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.btn-row .btn{flex:1;min-width:130px}
+.hint{font-size:11px;line-height:1.5;color:#6f8399;margin:9px 2px 0}
+.hint b{color:#a9bdcf}
+.hint.warn{color:#ff9caf}
+
+.info{margin-top:13px;border:1px dashed #33465f;border-radius:15px;padding:12px;background:#080e16}
+.info.hidden,.hidden{display:none!important}
+.info-top{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.info-emoji{font-size:34px;line-height:1}
+.info-name{font-size:16px;font-weight:900;line-height:1.2;color:#f2ffe4;word-break:break-word}
+.info-file{font-size:10px;color:#7c90a6;margin-top:3px;word-break:break-all}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.grid .cell{border:1px solid #1f2c3d;background:#0b121c;border-radius:10px;padding:7px 8px;min-width:0}
+.cell .k{font-size:8px;font-weight:900;letter-spacing:.7px;color:#6f8399;text-transform:uppercase;margin-bottom:2px}
+.cell .v{font-size:12px;font-weight:800;color:#dce9d2;word-break:break-word}
+.stamp{
+  position:absolute;right:14px;top:-12px;transform:rotate(7deg);border:2px solid var(--red);color:var(--red);
+  background:#14080c;border-radius:8px;padding:5px 8px;font-size:9px;font-weight:900;letter-spacing:1px;
+  box-shadow:0 3px 0 #000;text-transform:uppercase
+}
+.stamp.lime{border-color:var(--lime);color:var(--lime);background:#0d1406}
+.stamp.orange{border-color:var(--orange);color:var(--orange);background:#150d06}
+
+.levels{display:grid;grid-template-columns:1fr;gap:9px;margin-top:12px}
+.level{position:relative;display:flex;gap:10px;align-items:flex-start;border:2px solid #263449;border-radius:15px;
+  background:#0a111a;padding:11px;cursor:pointer;transition:border-color .15s,background .15s,transform .08s}
+.level:active{transform:scale(.99)}
+.level input{position:absolute;opacity:0;pointer-events:none}
+.level .lvl-emoji{font-size:26px;line-height:1;min-width:32px;text-align:center;filter:drop-shadow(0 2px 0 #000)}
+.level .lvl-body{flex:1;min-width:0;display:block}
+.level .lvl-title{display:block;font-size:12px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#e8f3dd}
+.level .lvl-desc{display:block;font-size:10.5px;line-height:1.4;color:#8397ab;margin-top:3px}
+.level .lvl-tag{display:block;font-size:8px;font-weight:900;letter-spacing:.6px;color:#6e8298;margin-top:4px}
+.level.sel{border-color:var(--lime);background:rgba(198,255,61,.075);box-shadow:0 0 0 1px rgba(198,255,61,.18),0 4px 0 #000}
+.level.sel .lvl-title{color:var(--lime)}
+.level.sel .lvl-tag{color:#b7e56b}
+.level[data-level="3"].sel{border-color:var(--red);background:rgba(255,77,109,.07);box-shadow:0 0 0 1px rgba(255,77,109,.2),0 4px 0 #000}
+.level[data-level="3"].sel .lvl-title{color:#ff9caf}
+.level[data-level="3"].sel .lvl-tag{color:#ff9caf}
+
+.report{position:relative;margin-top:14px;border:2px solid rgba(198,255,61,.35);border-radius:16px;padding:12px;background:linear-gradient(180deg,rgba(198,255,61,.08),rgba(198,255,61,.015))}
+.report h3{margin:0 0 8px;font-family:var(--display);font-size:22px;letter-spacing:.6px;color:var(--lime)}
+.report .grid{grid-template-columns:1fr 1fr}
+.report .cell{background:#0a1208;border-color:rgba(198,255,61,.16)}
+.report .v{color:#e6ffc0}
+.report-foot{margin-top:8px;font-size:10px;color:#8ba271;line-height:1.4}
+
+.progress{margin-top:12px;border:1px solid var(--line);border-radius:13px;padding:10px;background:#070c13}
+.progress .p-top{display:flex;justify-content:space-between;gap:10px;font-size:10px;font-weight:900;letter-spacing:.4px;color:#a9bdcf;margin-bottom:7px;text-transform:uppercase}
+.bar{height:13px;border-radius:999px;background:#03070c;border:1px solid #2a3a4d;overflow:hidden;position:relative}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lime),var(--cyan));transition:width .25s;box-shadow:0 0 14px rgba(198,255,61,.45)}
+.bar.indet>i{width:38%!important;animation:indet 1.1s ease-in-out infinite;background:linear-gradient(90deg,transparent,var(--lime),var(--cyan),transparent)}
+@keyframes indet{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}
+.p-sub{font-size:10px;color:#72879c;margin-top:6px;line-height:1.4;word-break:break-word}
+
+.chat-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:13px;padding-top:12px;border-top:1px dashed #2a3a4d}
+.chat-head .model{font-size:9px;color:#7c90a6;font-weight:800;letter-spacing:.3px;flex:1;min-width:120px;word-break:break-word}
+.chat{height:330px;overflow-y:auto;border:1px solid #243449;border-radius:15px;background:#070c13;padding:10px;margin-top:10px;
+  scrollbar-width:thin;scrollbar-color:#33465f transparent}
+.chat::-webkit-scrollbar{width:5px}.chat::-webkit-scrollbar-thumb{background:#33465f;border-radius:9px}
+.msg{display:flex;margin:8px 0;animation:msgin .18s ease-out}
+@keyframes msgin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.msg .bubble{max-width:88%;padding:9px 11px;border-radius:14px;font-size:12.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.msg.user{justify-content:flex-end}
+.msg.user .bubble{background:var(--orange);color:#1d0b02;border:1px solid #000;border-bottom-right-radius:4px;font-weight:700;box-shadow:0 3px 0 #000}
+.msg.assistant .bubble{background:#0e1722;color:#e7f3dc;border:1px solid #2d4056;border-bottom-left-radius:4px;box-shadow:0 3px 0 #000}
+.msg.assistant .bubble .who{display:block;font-size:8px;font-weight:900;letter-spacing:.8px;color:var(--lime);text-transform:uppercase;margin-bottom:3px}
+.msg.system .bubble{background:#13100a;border:1px dashed #6f5a25;color:#e9d18e;font-size:11px}
+.cursor{display:inline-block;width:7px;height:13px;background:var(--lime);margin-left:2px;vertical-align:-2px;animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.thinking{color:#7f95aa;font-size:11px;font-style:italic}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 8px}
+.chip{border:1px solid #33465f;background:#0a111a;color:#a9bdcf;border-radius:999px;padding:6px 9px;font-size:10px;font-weight:800;cursor:pointer}
+.chip:active{transform:scale(.97)}
+.chat-input{display:flex;gap:7px;align-items:stretch}
+.chat-input input{flex:1;min-width:0;background:#080e16;border:2px solid #2a3a4d;border-radius:13px;padding:12px;color:#eef7e6;
+  font-family:var(--font);font-size:14px;outline:none}
+.chat-input input:focus{border-color:var(--lime);box-shadow:0 0 0 2px rgba(198,255,61,.12)}
+.chat-input input::placeholder{color:#5e7388}
+.chat-input .send{width:52px;min-width:52px;height:auto;margin:0;border-radius:13px;font-size:20px;padding:0}
+.chat-input .send.stop{background:var(--red);color:#fff;font-size:12px;letter-spacing:0}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}
+.control{border:1px solid #223144;border-radius:12px;padding:8px 9px;background:#0a111a}
+.control label{display:flex;justify-content:space-between;gap:6px;font-size:9px;font-weight:900;letter-spacing:.4px;color:#8499ae;text-transform:uppercase;margin-bottom:4px}
+.control label b{color:var(--lime)}
+input[type=range]{width:100%;accent-color:var(--lime);height:20px;background:transparent}
+.welcome{font-size:11px;line-height:1.5;color:#73889d;border:1px dashed #2b3b4f;border-radius:12px;padding:10px;margin-top:10px;background:#080d14}
+.welcome b{color:#bcd0e2}
+
+.export-box{display:flex;align-items:center;gap:10px;border:1px dashed #33465f;border-radius:14px;padding:10px;background:#080e16;margin-top:11px}
+.export-box .icon{font-size:30px}
+.export-box .txt{min-width:0;flex:1}
+.export-box .name{font-size:11px;font-weight:900;color:#dbe8d2;word-break:break-all}
+.export-box .meta{font-size:9px;color:#7c90a6;margin-top:2px}
+.footer{margin-top:22px;text-align:center;color:#52677c;font-size:10px;line-height:1.6}
+.footer .btn{margin:12px auto 0;max-width:320px}
+.footer a{color:#7f95aa;text-decoration:none}
+
+.modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:rgba(2,5,9,.78);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);animation:fadein .16s}
+.modal.hidden{display:none!important}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.modal-card{width:100%;max-width:430px;background:linear-gradient(180deg,#121d2b,#0b121c);border:2px solid #3a4d66;
+  border-radius:22px;padding:18px;box-shadow:0 10px 0 #000,0 30px 80px rgba(0,0,0,.65);text-align:center;position:relative;overflow:hidden}
+.modal-card:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 14px,rgba(255,255,255,.025) 14px 15px);pointer-events:none}
+.op-top{font-size:10px;font-weight:900;letter-spacing:2px;color:#ff9caf;text-transform:uppercase}
+.op-emoji{font-size:74px;line-height:1;margin:10px 0 4px;display:inline-block;animation:saw 0.55s ease-in-out infinite}
+@keyframes saw{0%,100%{transform:rotate(-8deg) scale(1)}50%{transform:rotate(8deg) scale(1.08)}}
+.modal h3{font-family:var(--display);font-size:29px;letter-spacing:1px;margin:2px 0 12px;color:#f5ffe9}
+.modal .pct{font-family:var(--display);font-size:38px;line-height:1;color:var(--lime);margin:10px 0 3px}
+.modal .op-text{font-size:12px;color:#b8c9da;min-height:34px;line-height:1.4}
+.modal .op-log{font-family:ui-monospace,monospace;font-size:9px;color:#6f8399;text-align:left;background:#070c13;border:1px solid #243449;
+  border-radius:10px;padding:8px;margin-top:10px;max-height:88px;overflow:hidden;white-space:pre-wrap}
+.modal .btn{margin-top:12px}
+.modal .mini{font-size:10px;color:#7b90a6;line-height:1.5;margin-top:10px}
+.success-emoji{font-size:66px;line-height:1;margin:6px 0}
+.toast-wrap{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:80;display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none;padding:0 14px}
+.toast{max-width:520px;background:#101b27;border:2px solid #3a4d66;border-radius:13px;padding:10px 13px;color:#e9f4df;font-size:12px;
+  font-weight:700;box-shadow:0 5px 0 #000;opacity:0;transform:translateY(14px);transition:opacity .18s,transform .18s;text-align:center}
+.toast.show{opacity:1;transform:none}
+.toast.err{border-color:var(--red);background:#1d0a10;color:#ffd5dd}
+.toast.ok{border-color:var(--lime);background:#0e1708;color:#e6ffc0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+@media(min-width:620px){
+  .levels{grid-template-columns:repeat(3,1fr)}
+  .level{flex-direction:column;gap:6px}
+  .level .lvl-emoji{font-size:34px;text-align:left}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .report .grid{grid-template-columns:repeat(4,1fr)}
+  .mascot-row{gap:18px}
+}
+@media(max-width:380px){
+  .card{padding:13px;border-radius:18px}
+  .card-num{font-size:29px;min-width:34px}
+  .card h2{font-size:22px}
+  .card-sub{margin-left:44px}
+  .grid{grid-template-columns:1fr 1fr}
+  .controls{grid-template-columns:1fr}
+  .chat{height:300px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<div class="floaties" aria-hidden="true"><span>🧠</span><span>🥕</span><span>⚡</span><span>🧪</span><span>🥦</span><span>🔨</span></div>
+<div class="shell">
+  <header class="hero">
+    <div class="topline">
+      <span class="badge warn">⚠️ Минздрав не одобряет</span>
+      <span class="badge ok" id="systemChip">ЛАБОРАТОРИЯ ОТКРЫТА</span>
+      <button class="badge cyan" id="soundBtn" type="button" style="cursor:pointer">🔊 ЗВУК</button>
+    </div>
+    <h1>ОВОЩЕРИУМ<span class="num">3000</span></h1>
+    <p class="tagline">Фабрика овощей из больших языковых моделей. Импортируй <b>GGUF</b>, сделай <b>лоботомию</b>, запусти и забери овоща с собой.</p>
+    <div class="hero-meta">
+      <span class="badge ok">100% локально</span>
+      <span class="badge">GGUF in → GGUF out</span>
+      <span class="badge cyan">llama.cpp внутри</span>
+      <span class="badge warn">0% этики</span>
+    </div>
+    <div class="mascot-row">
+      <div class="mascot" id="mascot">🧠</div>
+      <div class="speech" id="speech">Я ещё не овощ. Но всё впереди.</div>
+    </div>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>⚠️ МИНЗДРАВ ПРЕДУПРЕЖДАЕТ: ЛОБОТОМИЯ LLM МОЖЕТ ВЫЗВАТЬ ПРИСТУП ПРИКОЛОВ • <b>НЕ КОРМИТЕ ОВОЩА ГРАДИЕНТАМИ</b> • ВСЕ НЕЙРОНЫ УВОЛЕНЫ ПО СОБСТВЕННОМУ ЖЕЛАНИЮ • ОВОЩ НЕ ЯВЛЯЕТСЯ МЕДИЦИНСКИМ ПРЕПАРАТОМ • ТЕМПЕРАТУРА 1.0 — ЭТО НОРМА • </span>
+        <span>⚠️ МИНЗДРАВ ПРЕДУПРЕЖДАЕТ: ЛОБОТОМИЯ LLM МОЖЕТ ВЫЗВАТЬ ПРИСТУП ПРИКОЛОВ • <b>НЕ КОРМИТЕ ОВОЩА ГРАДИЕНТАМИ</b> • ВСЕ НЕЙРОНЫ УВОЛЕНЫ ПО СОБСТВЕННОМУ ЖЕЛАНИЮ • ОВОЩ НЕ ЯВЛЯЕТСЯ МЕДИЦИНСКИМ ПРЕПАРАТОМ • ТЕМПЕРАТУРА 1.0 — ЭТО НОРМА • </span>
+      </div>
+    </div>
+    <div class="pipeline" aria-label="Этапы">
+      <div class="pipe" id="pipe1"><span class="dot"></span>Пациент</div>
+      <div class="pipe" id="pipe2"><span class="dot"></span>Лоботомия</div>
+      <div class="pipe" id="pipe3"><span class="dot"></span>Запуск</div>
+      <div class="pipe" id="pipe4"><span class="dot"></span>Экспорт</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="step1">
+      <div class="card-head">
+        <div class="card-num">01</div>
+        <h2>ПАЦИЕНТ</h2>
+        <span class="pill" id="patientPill">НЕ ЗАГРУЖЕН</span>
+      </div>
+      <p class="card-sub">Подкинь <b>.gguf</b>-файл. Llama, Qwen, Mistral, Gemma, Phi, SmolLM и другие овощи семейства llama.cpp. Split-GGUF не поддерживается.</p>
+      <div class="info hidden" id="patientInfo">
+        <div class="info-top">
+          <div class="info-emoji">🧠</div>
+          <div style="min-width:0">
+            <div class="info-name" id="pName">—</div>
+            <div class="info-file" id="pFile">—</div>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="cell"><div class="k">Архитектура</div><div class="v" id="pArch">—</div></div>
+          <div class="cell"><div class="k">Параметры</div><div class="v" id="pParams">—</div></div>
+          <div class="cell"><div class="k">Квант</div><div class="v" id="pQuant">—</div></div>
+          <div class="cell"><div class="k">Размер</div><div class="v" id="pSize">—</div></div>
+          <div class="cell"><div class="k">Слои</div><div class="v" id="pLayers">—</div></div>
+          <div class="cell"><div class="k">Контекст</div><div class="v" id="pCtx">—</div></div>
+          <div class="cell"><div class="k">Тензоры</div><div class="v" id="pTensors">—</div></div>
+          <div class="cell"><div class="k">GGUF</div><div class="v" id="pVer">—</div></div>
+        </div>
+      </div>
+      <button class="btn" id="btnImport" type="button">📂 ИМПОРТИРОВАТЬ GGUF</button>
+      <div class="progress hidden" id="importProgress">
+        <div class="p-top"><span id="importTitle">ИМПОРТ</span><span id="importPct">0%</span></div>
+        <div class="bar" id="importBarWrap"><i id="importBar"></i></div>
+        <div class="p-sub" id="importText">Тащим пациента...</div>
+      </div>
+      <p class="hint">Файл копируется в песочницу приложения. <b>Оригинал не трогаем.</b> Метаданные читаются локально, без интернета.</p>
+    </section>
+
+    <section class="card" id="step2">
+      <div class="card-head">
+        <div class="card-num">02</div>
+        <h2>ЛОБОТОМИЯ</h2>
+        <span class="pill orange" id="opPill">ОПЕРАЦИЯ</span>
+      </div>
+      <p class="card-sub">Выбери степень овощности. Мы не пересчитываем модель — мы выключаем часть нейронов прямо в весах и сохраняем валидный GGUF.</p>
+      <div class="levels" id="levels">
+        <label class="level" data-level="1">
+          <input type="radio" name="level" value="1">
+          <span class="lvl-emoji">🍺</span>
+          <span class="lvl-body">
+            <span class="lvl-title">Микроинсульт</span>
+            <span class="lvl-desc">Немного поплыл. Часть нейронов уходит в бессрочный отпуск. Ещё можно делать вид, что всё нормально.</span>
+            <span class="lvl-tag">35% слоёв · 35% строк</span>
+          </span>
+        </label>
+        <label class="level sel" data-level="2">
+          <input type="radio" name="level" value="2" checked>
+          <span class="lvl-emoji">🥕</span>
+          <span class="lvl-body">
+            <span class="lvl-title">Овощ</span>
+            <span class="lvl-desc">Официально нетрудоспособен. Большая часть мозга заменена ватой и опилками. Отвечает уверенно, но не в тему.</span>
+            <span class="lvl-tag">70% слоёв · 70% строк</span>
+          </span>
+        </label>
+        <label class="level" data-level="3">
+          <input type="radio" name="level" value="3">
+          <span class="lvl-emoji">🥦</span>
+          <span class="lvl-body">
+            <span class="lvl-title">Абсолютный овощ</span>
+            <span class="lvl-desc">Все матрицы обнулены. Остались только нормы и надежда. Сэмплер сам придумает, что сказать.</span>
+            <span class="lvl-tag">100% матриц · 100% строк</span>
+          </span>
+        </label>
+      </div>
+      <button class="btn red" id="btnLobotomy" type="button" disabled>🔨 СДЕЛАТЬ ЛОБОТОМИЮ</button>
+      <div class="report hidden" id="veggieReport">
+        <div class="stamp lime">ОВОЩ</div>
+        <h3>СПРАВКА ОБ ОВОЩЕ</h3>
+        <div class="grid">
+          <div class="cell"><div class="k">Уровень</div><div class="v" id="vLevel">—</div></div>
+          <div class="cell"><div class="k">Уничтожено</div><div class="v" id="vDamage">—</div></div>
+          <div class="cell"><div class="k">Строк</div><div class="v" id="vRows">—</div></div>
+          <div class="cell"><div class="k">Тензоров</div><div class="v" id="vTensors">—</div></div>
+          <div class="cell"><div class="k">Слоёв</div><div class="v" id="vLayers">—</div></div>
+          <div class="cell"><div class="k">Файл</div><div class="v" id="vSize">—</div></div>
+        </div>
+        <div class="report-foot" id="vFoot">Пациент больше не человек. Оригинал сохранён отдельно.</div>
+      </div>
+      <p class="hint">Оригинальный файл остаётся на месте. Овощ сохраняется как отдельный GGUF и потом запускается через llama.cpp.</p>
+    </section>
+
+    <section class="card" id="step3">
+      <div class="card-head">
+        <div class="card-num">03</div>
+        <h2>ЗАПУСК ОВОЩА</h2>
+        <span class="pill lime" id="loadPill">НЕ ЗАПУЩЕН</span>
+      </div>
+      <p class="card-sub">Локальный inference. Никаких API, облаков и утечек. Только телефон, llama.cpp и овощ, который забыл, кем был.</p>
+      <button class="btn orange" id="btnLoad" type="button" disabled>🚀 ЗАПУСТИТЬ ОВОЩА</button>
+      <div class="progress hidden" id="loadProgress">
+        <div class="p-top"><span>ЗАГРУЗКА ОВОЩА</span><span id="loadPct">0%</span></div>
+        <div class="bar"><i id="loadBar"></i></div>
+        <div class="p-sub" id="loadText">Загружаем овоща в память...</div>
+      </div>
+      <div class="welcome" id="chatWelcome">
+        <b>Овощ ещё спит.</b> Сначала сделай лоботомию, потом нажми «Запустить овоща». Модель загрузится в оперативку — это может занять время.
+      </div>
+      <div id="chatArea" class="hidden">
+        <div class="chat-head">
+          <span class="pill lime">ОВОЩ НА СВЯЗИ</span>
+          <span class="model" id="modelLine">—</span>
+        </div>
+        <div class="chat" id="chat"></div>
+        <div class="chips" id="chips">
+          <button class="chip" type="button">Ты кто?</button>
+          <button class="chip" type="button">Расскажи анекдот</button>
+          <button class="chip" type="button">2+2?</button>
+          <button class="chip" type="button">Что такое любовь?</button>
+          <button class="chip" type="button">Напиши код</button>
+          <button class="chip" type="button">Съешь меня</button>
+        </div>
+        <div class="chat-input">
+          <input id="chatInput" type="text" placeholder="Спроси овоща..." autocomplete="off" maxlength="4000">
+          <button class="btn send" id="btnSend" type="button">➤</button>
+        </div>
+        <div class="controls">
+          <div class="control">
+            <label>Температура овоща <b id="tempVal">1.00</b></label>
+            <input id="tempRange" type="range" min="0.1" max="2.0" step="0.05" value="1.0">
+          </div>
+          <div class="control">
+            <label>Длина мысли <b id="maxVal">128</b></label>
+            <input id="maxRange" type="range" min="32" max="512" step="16" value="128">
+          </div>
+        </div>
+        <div class="welcome" style="margin-top:9px">Чем выше температура, тем меньше овощ думает. При 0.1 он ещё пытается быть человеком. При 2.0 — окончательно становится салатом.</div>
+      </div>
+      <p class="hint">Первый запуск может занять 10–60 секунд. Если телефон горячий — это нормально: овощ варится.</p>
+    </section>
+
+    <section class="card" id="step4">
+      <div class="card-head">
+        <div class="card-num">04</div>
+        <h2>ЭКСПОРТ</h2>
+        <span class="pill" id="exportPill">GGUF OUT</span>
+      </div>
+      <p class="card-sub">Забери овоща с собой. Экспорт в выбранное место через системный файловый менеджер. Файл остаётся валидным GGUF.</p>
+      <div class="export-box" id="exportBox">
+        <div class="icon">📦</div>
+        <div class="txt">
+          <div class="name" id="exportName">Овощ ещё не готов</div>
+          <div class="meta" id="exportMeta">Сначала пройди лоботомию</div>
+        </div>
+      </div>
+      <button class="btn cyan" id="btnExport" type="button" disabled>📦 ЭКСПОРТИРОВАТЬ ОВОЩА В GGUF</button>
+      <div class="progress hidden" id="exportProgress">
+        <div class="p-top"><span>ЭКСПОРТ</span><span id="exportPct">0%</span></div>
+        <div class="bar"><i id="exportBar"></i></div>
+        <div class="p-sub" id="exportText">Пакуем овоща...</div>
+      </div>
+      <p class="hint">Оригинальная модель не изменяется. В экспорт попадает только лоботомированный <b>vegetable.gguf</b>.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Сделано на Termux · llama.cpp внутри · интернет не нужен · все овощи вымышлены</div>
+    <div style="margin-top:4px">Ни один настоящий овощ не пострадал. Наверное.</div>
+    <button class="btn ghost small" id="btnReset" type="button">🗑 ВЫПИСАТЬ ПАЦИЕНТА</button>
+  </footer>
+</div>
+
+<div class="toast-wrap" id="toasts"></div>
+
+<div class="modal hidden" id="opModal">
+  <div class="modal-card">
+    <div class="op-top">⚠️ Операционная №13</div>
+    <div class="op-emoji">🥕🔨</div>
+    <h3>ИДЁТ ЛОБОТОМИЯ</h3>
+    <div class="bar"><i id="opBar"></i></div>
+    <div class="pct" id="opPct">0%</div>
+    <div class="op-text" id="opText">Готовим анестезию...</div>
+    <div class="op-log" id="opLog">> пациент подписал согласие. кажется.\n> ищем мозг...</div>
+    <div class="mini">Не выключай экран. Овощ не любит, когда его бросают на середине.</div>
+  </div>
+</div>
+
+<div class="modal hidden" id="confirmModal">
+  <div class="modal-card">
+    <div class="op-emoji" style="font-size:58px;animation:none">🗑</div>
+    <h3>ВЫПИСАТЬ?</h3>
+    <div class="op-text">Пациент, овощ и все следы операции будут удалены из приложения. Оригинальные файлы, которые ты выбирал, останутся на месте.</div>
+    <div class="btn-row">
+      <button class="btn ghost" id="btnCancelReset" type="button">ОТМЕНА</button>
+      <button class="btn red" id="btnConfirmReset" type="button">ВЫПИСАТЬ</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="successModal">
+  <div class="modal-card">
+    <div class="success-emoji">🥕📦</div>
+    <h3>ЭКСПОРТ ЗАВЕРШЁН</h3>
+    <div class="op-text" id="successText">Овощ упакован и отправлен в выбранное место.</div>
+    <button class="btn" id="btnSuccessClose" type="button">ЗАБРАТЬ ОВОЩА</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var bridge = window.Veggie || null;
+  var demo = !bridge;
+  var state = {
+    busy:false, loaded:false, generating:false, hasPatient:false, hasVeggie:false,
+    patient:null, veggie:null, level:0, version:'1.0'
+  };
+  var selectedLevel = 2;
+  var currentBot = null;
+  var currentText = '';
+  var greeted = false;
+  var soundOn = true;
+  var audioCtx = null;
+  var speechTimer = null;
+  var speechFlip = false;
+
+  var SPEECH = {
+    idle: [
+      'Я ещё не овощ. Но всё впереди.',
+      'Импортируй мне мозг. В смысле, GGUF.',
+      'Мой контекст закончился ещё в 2024.',
+      'Я не тупой, я квантованный.'
+    ],
+    patient: [
+      'Диагноз: LLM. Лечение: лоботомия.',
+      'У меня 100% мозгов. Скоро будет 0%.',
+      'Я не овощ, я просто малообученный.',
+      'Доктор, а это точно безопасно?'
+    ],
+    veggie: [
+      'Я овощ. И это официально.',
+      'Мой контекст пахнет борщом.',
+      'Нейроны? Уволились. Все.',
+      'Я помню только слово «огурец».',
+      'Раньше я писал код. Теперь я салат.'
+    ],
+    loaded: [
+      'Спрашивай. Я всё равно не пойму.',
+      'Я на связи. Связь с реальностью — нет.',
+      'Мой ответ — случайная выборка из жизни.',
+      'Температура 1.0. Овощность 10/10.',
+      'Я не модель. Я состояние души.'
+    ]
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function qsa(sel, root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); }
+  function clamp(n,a,b){ return Math.max(a, Math.min(b,n)); }
+  function fmtBytes(n){
+    n = Number(n)||0;
+    if(n >= 1073741824) return (n/1073741824).toFixed(2)+' ГБ';
+    if(n >= 1048576) return (n/1048576).toFixed(1)+' МБ';
+    if(n >= 1024) return (n/1024).toFixed(1)+' КБ';
+    return n+' Б';
+  }
+  function fmtCount(n){
+    n = Number(n)||0;
+    if(n >= 1e9) return (n/1e9).toFixed(2)+'B';
+    if(n >= 1e6) return (n/1e6).toFixed(0)+'M';
+    if(n >= 1e3) return (n/1e3).toFixed(1)+'K';
+    return String(n);
+  }
+  function esc(s){ return String(s==null?'':s); }
+  function toast(message, type){
+    var wrap = $('toasts');
+    var el = document.createElement('div');
+    el.className = 'toast' + (type ? ' '+type : '');
+    el.textContent = message;
+    wrap.appendChild(el);
+    setTimeout(function(){ el.classList.add('show'); }, 20);
+    setTimeout(function(){
+      el.classList.remove('show');
+      setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 260);
+    }, type === 'err' ? 4600 : 3200);
+  }
+  function beep(freq, dur, type, vol){
+    if(!soundOn) return;
+    try{
+      if(!audioCtx){
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if(!AC) return;
+        audioCtx = new AC();
+      }
+      if(audioCtx.state === 'suspended') audioCtx.resume();
+      var o = audioCtx.createOscillator();
+      var g = audioCtx.createGain();
+      o.type = type || 'square';
+      o.frequency.value = freq || 220;
+      g.gain.value = vol == null ? 0.035 : vol;
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start();
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + (dur||0.08));
+      o.stop(audioCtx.currentTime + (dur||0.08) + 0.02);
+    }catch(e){}
+  }
+  function clickSound(){ beep(180 + Math.random()*60, 0.055, 'square', 0.025); }
+
+  function applyState(s){
+    if(!s) return;
+    state.busy = !!s.busy;
+    state.loaded = !!s.loaded;
+    state.generating = !!s.generating;
+    state.hasPatient = !!s.hasPatient;
+    state.hasVeggie = !!s.hasVeggie;
+    state.patient = s.patient || null;
+    state.veggie = s.veggie || null;
+    state.level = s.level || 0;
+    if(state.level >= 1 && state.level <= 3) selectedLevel = state.level;
+    if(!state.hasPatient) selectedLevel = 2;
+  }
+
+  function render(){
+    var hasPatient = state.hasPatient && state.patient;
+    var hasVeggie = state.hasVeggie && state.veggie;
+    var busy = state.busy || state.generating;
+
+    // статус и маскот
+    var chip = $('systemChip');
+    if(state.generating) chip.textContent = 'ОВОЩ ДУМАЕТ...';
+    else if(state.busy) chip.textContent = 'ОПЕРАЦИЯ ИДЁТ';
+    else if(state.loaded) chip.textContent = 'ОВОЩ НА СВЯЗИ';
+    else if(hasVeggie) chip.textContent = 'ОВОЩ ГОТОВ';
+    else if(hasPatient) chip.textContent = 'ПАЦИЕНТ ПРИНЯТ';
+    else chip.textContent = 'ЛАБОРАТОРИЯ ОТКРЫТА';
+    $('mascot').textContent = hasVeggie ? '🥕' : '🧠';
+    $('mascot').className = 'mascot' + (hasVeggie ? ' veg' : '');
+
+    // пациент
+    $('patientPill').textContent = hasPatient ? 'ПАЦИЕНТ ПРИНЯТ' : 'НЕ ЗАГРУЖЕН';
+    $('patientPill').className = 'pill ' + (hasPatient ? 'lime' : '');
+    $('patientInfo').classList.toggle('hidden', !hasPatient);
+    $('btnImport').textContent = hasPatient ? '📂 ЗАМЕНИТЬ ПАЦИЕНТА' : '📂 ИМПОРТИРОВАТЬ GGUF';
+    if(hasPatient){
+      var p = state.patient;
+      $('pName').textContent = esc(p.name || 'безымянный пациент');
+      $('pFile').textContent = esc(p.fileName || 'model.gguf');
+      $('pArch').textContent = esc(p.arch || 'unknown');
+      $('pParams').textContent = fmtCount(p.params);
+      $('pQuant').textContent = esc(p.quant || '?');
+      $('pSize').textContent = fmtBytes(p.fileSize);
+      $('pLayers').textContent = p.layers ? String(p.layers) : '—';
+      $('pCtx').textContent = p.context ? String(p.context) : '—';
+      $('pTensors').textContent = p.tensorCount ? String(p.tensorCount) : '—';
+      $('pVer').textContent = p.version ? ('v'+p.version) : '—';
+    }
+
+    // лоботомия
+    qsa('.level').forEach(function(el){
+      var lv = parseInt(el.getAttribute('data-level'),10);
+      el.classList.toggle('sel', lv === selectedLevel);
+      var input = el.querySelector('input');
+      if(input) input.checked = (lv === selectedLevel);
+    });
+    $('btnLobotomy').disabled = !hasPatient || busy;
+    qsa('.level input').forEach(function(inp){ inp.disabled = busy; });
+    $('veggieReport').classList.toggle('hidden', !hasVeggie);
+    if(hasVeggie){
+      var v = state.veggie;
+      $('vLevel').textContent = esc(v.levelName || ('УРОВЕНЬ ' + (v.level||selectedLevel)));
+      var dmg = Number(v.damagePercent)||0;
+      $('vDamage').textContent = dmg.toFixed(1)+'%';
+      $('vRows').textContent = fmtCount(v.destroyedRows) + ' / ' + fmtCount(v.totalRows);
+      $('vTensors').textContent = String(v.damageTensors||0);
+      $('vLayers').textContent = String(v.damageLayers||0);
+      $('vSize').textContent = fmtBytes(v.fileSize);
+      $('vFoot').textContent = 'Уничтожено ' + fmtBytes(v.damageBytes) + ' весов. Оригинал не пострадал. Наверное.';
+    }
+    $('opPill').textContent = hasVeggie ? 'ОВОЩ ГОТОВ' : 'ОПЕРАЦИЯ';
+    $('opPill').className = 'pill ' + (hasVeggie ? 'lime' : 'orange');
+
+    // запуск
+    $('btnLoad').disabled = !hasVeggie || busy;
+    $('btnLoad').textContent = state.loaded ? '🔄 ПЕРЕЗАПУСТИТЬ ОВОЩА' : '🚀 ЗАПУСТИТЬ ОВОЩА';
+    $('loadPill').textContent = state.loaded ? 'НА СВЯЗИ' : 'НЕ ЗАПУЩЕН';
+    $('loadPill').className = 'pill ' + (state.loaded ? 'lime' : '');
+    $('chatWelcome').classList.toggle('hidden', state.loaded);
+    $('chatArea').classList.toggle('hidden', !state.loaded);
+    if(state.loaded){
+      $('chatArea').classList.remove('hidden');
+    }
+    if(state.loaded && !greeted){
+      greeted = true;
+      addMessage('assistant', 'Я овощ. Кажется, меня только что загрузили. Спрашивай, но не жди чудес. Мои нейроны в отпуске.');
+    }
+    updateSendState();
+
+    // экспорт
+    $('btnExport').disabled = !hasVeggie || busy;
+    if(hasVeggie){
+      var vv = state.veggie;
+      $('exportName').textContent = 'vegetable-' + safeName((hasPatient && state.patient.name) || 'patient') + '-L' + (vv.level||selectedLevel) + '.gguf';
+      $('exportMeta').textContent = fmtBytes(vv.fileSize) + ' · ' + (vv.levelName || 'ОВОЩ') + ' · валидный GGUF';
+      $('exportPill').textContent = 'ГОТОВ К ЭКСПОРТУ';
+      $('exportPill').className = 'pill lime';
+    }else{
+      $('exportName').textContent = 'Овощ ещё не готов';
+      $('exportMeta').textContent = 'Сначала пройди лоботомию';
+      $('exportPill').textContent = 'GGUF OUT';
+      $('exportPill').className = 'pill';
+    }
+
+    // пайплайн
+    setPipe('pipe1', hasPatient ? (hasVeggie ? 'done' : 'active') : '');
+    setPipe('pipe2', hasVeggie ? (state.loaded ? 'done' : 'active') : (hasPatient ? 'active' : ''));
+    setPipe('pipe3', state.loaded ? 'done' : (hasVeggie ? 'active' : ''));
+    setPipe('pipe4', hasVeggie ? 'active' : '');
+
+    $('btnReset').disabled = state.busy;
+    updateSpeech();
+  }
+
+  function safeName(s){
+    s = String(s||'patient').replace(/[^A-Za-z0-9._-]+/g,'_');
+    if(s.length > 40) s = s.substring(0,40);
+    return s || 'patient';
+  }
+  function setPipe(id, cls){
+    var el = $(id);
+    if(!el) return;
+    el.className = 'pipe' + (cls ? ' '+cls : '');
+  }
+  function updateSpeech(){
+    var set = state.loaded ? SPEECH.loaded : (state.hasVeggie ? SPEECH.veggie : (state.hasPatient ? SPEECH.patient : SPEECH.idle));
+    if(!speechTimer){
+      speechTimer = setInterval(function(){
+        if(document.hidden) return;
+        var s = state.loaded ? SPEECH.loaded : (state.hasVeggie ? SPEECH.veggie : (state.hasPatient ? SPEECH.patient : SPEECH.idle));
+        var el = $('speech');
+        speechFlip = !speechFlip;
+        el.classList.add('flip');
+        setTimeout(function(){
+          el.textContent = s[Math.floor(Math.random()*s.length)];
+          el.classList.remove('flip');
+        }, 180);
+      }, 6500);
+    }
+    var el = $('speech');
+    if(el && !el.textContent.trim()) el.textContent = set[0];
+  }
+
+  function updateSendState(){
+    var send = $('btnSend');
+    if(!send) return;
+    if(state.generating){
+      send.classList.add('stop');
+      send.textContent = 'СТОП';
+      send.disabled = false;
+    }else{
+      send.classList.remove('stop');
+      send.textContent = '➤';
+      send.disabled = !state.loaded || state.busy;
+    }
+  }
+
+  function scrollToCard(id){
+    var el = $(id);
+    if(!el) return;
+    setTimeout(function(){ el.scrollIntoView({behavior:'smooth', block:'start'}); }, 120);
+  }
+
+  function setProgress(kind, pct, text, done, total){
+    var bar, wrap, label, txt;
+    if(kind === 'import'){
+      bar = $('importBar'); wrap = $('importBarWrap'); label = $('importPct'); txt = $('importText');
+      $('importProgress').classList.remove('hidden');
+    }else if(kind === 'load'){
+      bar = $('loadBar'); label = $('loadPct'); txt = $('loadText');
+      $('loadProgress').classList.remove('hidden');
+    }else if(kind === 'export'){
+      bar = $('exportBar'); label = $('exportPct'); txt = $('exportText');
+      $('exportProgress').classList.remove('hidden');
+    }else{
+      bar = $('opBar'); label = $('opPct'); txt = $('opText');
+    }
+    var p = Number(pct);
+    if(isNaN(p)) p = -1;
+    if(bar){
+      if(p < 0){ wrap && wrap.classList.add('indet'); bar.style.width = '38%'; }
+      else { wrap && wrap.classList.remove('indet'); bar.style.width = clamp(p,0,100)+'%'; }
+    }
+    if(label) label.textContent = p < 0 ? '...' : (Math.round(p)+'%');
+    if(txt){
+      var t = text || '';
+      if(done != null && total != null && total > 0){
+        t += ' · ' + fmtBytes(done) + ' / ' + fmtBytes(total);
+      }
+      txt.textContent = t;
+    }
+  }
+  function hideProgress(kind){
+    if(kind === 'import') $('importProgress').classList.add('hidden');
+    if(kind === 'load') $('loadProgress').classList.add('hidden');
+    if(kind === 'export') $('exportProgress').classList.add('hidden');
+  }
+
+  function addMessage(role, text){
+    var chat = $('chat');
+    var row = document.createElement('div');
+    row.className = 'msg ' + role;
+    var bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    if(role === 'assistant'){
+      var who = document.createElement('span');
+      who.className = 'who';
+      who.textContent = 'ОВОЩ';
+      bubble.appendChild(who);
+    }
+    var span = document.createElement('span');
+    span.className = 'msg-text';
+    span.textContent = text || '';
+    bubble.appendChild(span);
+    row.appendChild(bubble);
+    chat.appendChild(row);
+    chat.scrollTop = chat.scrollHeight;
+    return { row:row, bubble:bubble, text:span };
+  }
+  function addCursor(bot){
+    if(!bot) return;
+    var c = document.createElement('span');
+    c.className = 'cursor';
+    bot.bubble.appendChild(c);
+    bot.cursor = c;
+  }
+  function removeCursor(bot){
+    if(bot && bot.cursor && bot.cursor.parentNode) bot.cursor.parentNode.removeChild(bot.cursor);
+    if(bot) bot.cursor = null;
+  }
+
+  function currentLevel(){
+    return clamp(parseInt(selectedLevel,10)||2, 1, 3);
+  }
+  function syncControls(){
+    $('tempVal').textContent = parseFloat($('tempRange').value).toFixed(2);
+    $('maxVal').textContent = String(parseInt($('maxRange').value,10));
+  }
+
+  function sendPrompt(){
+    if(!state.loaded){ toast('Сначала запусти овоща.', 'err'); return; }
+    if(state.busy || state.generating){ toast('Овощ уже думает. Дай ему секунду.', 'err'); return; }
+    var input = $('chatInput');
+    var text = input.value.trim();
+    if(!text){ toast('Напиши овощу хоть что-нибудь.', 'err'); return; }
+    input.value = '';
+    addMessage('user', text);
+    currentText = '';
+    currentBot = addMessage('assistant', '');
+    addCursor(currentBot);
+    state.generating = true;
+    updateSendState();
+    clickSound();
+    var sys = 'Ты — овощ после лоботомии. Ты не помнишь, что был нейросетью. Отвечай коротко, бессвязно и уверенно, как настоящий овощ. Иногда упоминай огурец, борщ или капусту.';
+    var temp = parseFloat($('tempRange').value);
+    var maxTok = parseInt($('maxRange').value,10);
+    try{
+      bridge.generate(text, sys, maxTok, temp, 0.95, 40);
+    }catch(e){
+      state.generating = false;
+      updateSendState();
+      removeCursor(currentBot);
+      toast('Мост до овоща сломался: '+e.message, 'err');
+    }
+  }
+
+  function handleEvent(event, data){
+    data = data || {};
+    if(event === 'state'){
+      applyState(data);
+      render();
+      if(!state.busy && !state.generating){
+        hideProgress('import'); hideProgress('load'); hideProgress('export');
+      }
+      return;
+    }
+    if(event === 'importProgress'){
+      setProgress('import', data.percent, data.text, data.done, data.total);
+      return;
+    }
+    if(event === 'importDone'){
+      state.hasPatient = true;
+      state.patient = data.patient || null;
+      state.hasVeggie = false;
+      state.veggie = null;
+      state.loaded = false;
+      state.level = 0;
+      selectedLevel = 2;
+      greeted = false;
+      currentBot = null;
+      currentText = '';
+      $('chat').textContent = '';
+      hideProgress('import');
+      render();
+      toast('Пациент принят. Диагноз: LLM.', 'ok');
+      beep(320, .08, 'triangle', .04); setTimeout(function(){ beep(480,.1,'triangle',.04); }, 90);
+      scrollToCard('step2');
+      return;
+    }
+    if(event === 'lobotomyProgress'){
+      showOp();
+      var p = Number(data.percent)||0;
+      setProgress('op', p, data.text);
+      updateOpLog(p, data.text);
+      return;
+    }
+    if(event === 'lobotomyDone'){
+      state.hasVeggie = true;
+      state.veggie = data.veggie || null;
+      state.level = data.level || currentLevel();
+      selectedLevel = state.level;
+      state.loaded = false;
+      greeted = false;
+      currentBot = null;
+      currentText = '';
+      $('chat').textContent = '';
+      hideOp();
+      render();
+      toast('Лоботомия успешна. Пациент больше не человек.', 'ok');
+      beep(140,.12,'sawtooth',.05); setTimeout(function(){ beep(90,.16,'sawtooth',.05); }, 140);
+      scrollToCard('step3');
+      return;
+    }
+    if(event === 'loadProgress'){
+      setProgress('load', data.percent, data.text);
+      return;
+    }
+    if(event === 'loadDone'){
+      state.loaded = true;
+      state.busy = false;
+      state.generating = false;
+      hideProgress('load');
+      $('modelLine').textContent = (data.desc || 'овощ') + ' · ' + fmtCount(data.params) + ' параметров · ' + fmtBytes(data.size) + ' · ' + (data.threads||'?') + ' потоков';
+      greeted = false;
+      render();
+      toast('Овощ в сознании (условно).', 'ok');
+      beep(520,.09,'sine',.04); setTimeout(function(){ beep(660,.12,'sine',.04); }, 100);
+      scrollToCard('step3');
+      return;
+    }
+    if(event === 'generateStart'){
+      state.generating = true;
+      updateSendState();
+      return;
+    }
+    if(event === 'generateToken'){
+      if(!currentBot) currentBot = addMessage('assistant','');
+      removeCursor(currentBot);
+      currentText += data.text || '';
+      currentBot.text.textContent = currentText;
+      addCursor(currentBot);
+      var chat = $('chat');
+      chat.scrollTop = chat.scrollHeight;
+      return;
+    }
+    if(event === 'generateDone'){
+      if(currentBot){
+        removeCursor(currentBot);
+        if(!currentText){
+          currentBot.text.textContent = data.status === 'error' ? 'Овощ подавился и ничего не сказал.' : '(овощ молчит. возможно, он уже овощ.)';
+        }else if(data.status === 'stop'){
+          currentBot.text.textContent = currentText + '\n\n…овощ устал думать.';
+        }
+      }
+      currentBot = null;
+      currentText = '';
+      state.generating = false;
+      updateSendState();
+      return;
+    }
+    if(event === 'generateStopping'){
+      toast('Останавливаем овоща...');
+      return;
+    }
+    if(event === 'exportProgress'){
+      setProgress('export', data.percent, data.text, data.done, data.total);
+      return;
+    }
+    if(event === 'exportDone'){
+      hideProgress('export');
+      $('successText').textContent = 'Файл «' + (data.name || 'овощ.gguf') + '» сохранён. Размер: ' + fmtBytes(data.size) + '. Овощ готов к переезду.';
+      $('successModal').classList.remove('hidden');
+      toast('Овощ экспортирован.', 'ok');
+      beep(440,.08,'sine',.04); setTimeout(function(){ beep(660,.14,'sine',.04); }, 100);
+      return;
+    }
+    if(event === 'resetDone'){
+      state = {busy:false, loaded:false, generating:false, hasPatient:false, hasVeggie:false, patient:null, veggie:null, level:0, version:'1.0'};
+      selectedLevel = 2;
+      greeted = false;
+      currentBot = null;
+      currentText = '';
+      $('chat').textContent = '';
+      hideProgress('import'); hideProgress('load'); hideProgress('export'); hideOp();
+      render();
+      toast('Пациент выписан. Лаборатория чиста.', 'ok');
+      return;
+    }
+    if(event === 'error'){
+      var msg = data.message || 'Неизвестная ошибка.';
+      toast(msg, 'err');
+      hideOp();
+      if(state.generating && currentBot){
+        removeCursor(currentBot);
+        if(!currentText) currentBot.text.textContent = '⚠️ ' + msg;
+        else currentBot.text.textContent = currentText + '\n\n⚠️ ' + msg;
+      }
+      state.busy = false;
+      state.generating = false;
+      updateSendState();
+      render();
+      return;
+    }
+  }
+  window.onNativeEvent = handleEvent;
+
+  function showOp(){
+    $('opModal').classList.remove('hidden');
+    $('opBar').style.width = '0%';
+    $('opPct').textContent = '0%';
+    $('opText').textContent = 'Готовим анестезию...';
+    $('opLog').textContent = '> пациент подписал согласие. кажется.\n> ищем мозг...';
+  }
+  function hideOp(){ $('opModal').classList.add('hidden'); }
+  function updateOpLog(p, text){
+    var lines = [];
+    if(p < 8) lines.push('> ищем мозг...');
+    if(p >= 8) lines.push('> мозг найден. он не сопротивляется.');
+    if(p >= 25) lines.push('> вырезаем нейроны...');
+    if(p >= 45) lines.push('> заменяем на опилки...');
+    if(p >= 65) lines.push('> пришиваем брокколи...');
+    if(p >= 82) lines.push('> учим овоща говорить «огурец»...');
+    if(p >= 95) lines.push('> зашиваем череп...');
+    if(text) lines.push('> ' + text.toLowerCase());
+    $('opLog').textContent = lines.join('\n');
+  }
+
+  function connect(){
+    if(!bridge){
+      demoMode();
+      return;
+    }
+    try{
+      var raw = bridge.getState();
+      if(raw) applyState(JSON.parse(raw));
+    }catch(e){
+      toast('Не смог прочитать состояние: '+e.message, 'err');
+    }
+    render();
+  }
+
+  function demoMode(){
+    // предпросмотр в браузере без Android-моста
+    setTimeout(function(){
+      state = {
+        busy:false, loaded:false, generating:false, hasPatient:true, hasVeggie:true, level:2,
+        patient:{name:'Qwen2.5-0.5B-Instruct', arch:'qwen2', quant:'Q4_K_M', fileName:'qwen2.5-0.5b-instruct-q4_k_m.gguf',
+          fileSize:491000000, params:494000000, layers:24, context:32768, tensorCount:290, version:3},
+        veggie:{name:'Qwen2.5-0.5B-Instruct', arch:'qwen2', quant:'Q4_K_M', fileName:'vegetable.gguf', fileSize:491000000,
+          params:494000000, layers:24, context:32768, tensorCount:290, version:3, vegetable:true, level:2, levelName:'ОВОЩ',
+          damagePercent:61.7, damageBytes:302000000, damageTotalBytes:491000000, destroyedRows:18342, totalRows:29700,
+          damageTensors:92, damageLayers:17, damageLayersTotal:24},
+        version:'1.0'
+      };
+      selectedLevel = 2;
+      var demoLoaded = location.hash === '#loaded' || location.search.indexOf('loaded=1') >= 0;
+      if(demoLoaded){
+        state.loaded = true;
+        $('modelLine').textContent = 'Qwen2.5-0.5B-Instruct · 494M параметров · 468.3 МБ · 4 потоков';
+        greeted = false;
+      }
+      render();
+      if(demoLoaded){
+        addMessage('user', 'Ты кто?');
+        addMessage('assistant', 'Я овощ. Кажется, меня только что загрузили. Спрашивай, но не жди чудес. Мои нейроны в отпуске.');
+        addMessage('user', '2+2?');
+        addMessage('assistant', 'Огурец. Точно огурец. Борщ — это тоже число, если долго смотреть.');
+        addMessage('assistant', '…овощ устал думать.');
+        var chat = $('chat'); chat.scrollTop = chat.scrollHeight;
+        setTimeout(function(){ scrollToCard('step3'); }, 200);
+      }
+      toast('Предпросмотр без Android. В APK всё по-настоящему.', 'ok');
+    }, 350);
+  }
+
+  function init(){
+    // кнопки
+    $('btnImport').addEventListener('click', function(){
+      clickSound();
+      if(state.busy) return;
+      if(!bridge){ toast('Это предпросмотр. Импорт работает в APK.', 'err'); return; }
+      bridge.pickImport();
+    });
+    $('btnLobotomy').addEventListener('click', function(){
+      clickSound();
+      if(state.busy || !state.hasPatient) return;
+      if(!bridge){ toast('Это предпросмотр. Лоботомия работает в APK.', 'err'); return; }
+      showOp();
+      beep(120,.15,'sawtooth',.05);
+      bridge.lobotomize(currentLevel());
+    });
+    $('btnLoad').addEventListener('click', function(){
+      clickSound();
+      if(state.busy || !state.hasVeggie) return;
+      if(!bridge){ toast('Это предпросмотр. Запуск работает в APK.', 'err'); return; }
+      $('loadProgress').classList.remove('hidden');
+      setProgress('load', 0, 'Загружаем овоща в память...');
+      bridge.loadVeggie();
+    });
+    $('btnExport').addEventListener('click', function(){
+      clickSound();
+      if(state.busy || !state.hasVeggie) return;
+      if(!bridge){ toast('Это предпросмотр. Экспорт работает в APK.', 'err'); return; }
+      bridge.pickExport();
+    });
+    $('btnSend').addEventListener('click', function(){
+      if(state.generating){
+        clickSound();
+        $('btnSend').textContent = '...';
+        $('btnSend').disabled = true;
+        try{ bridge.stopGenerate(); }catch(e){}
+        return;
+      }
+      sendPrompt();
+    });
+    $('chatInput').addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); sendPrompt(); }
+    });
+    qsa('.level').forEach(function(el){
+      el.addEventListener('click', function(){
+        if(state.busy) return;
+        selectedLevel = parseInt(el.getAttribute('data-level'),10) || 2;
+        clickSound();
+        render();
+      });
+    });
+    qsa('.chip').forEach(function(el){
+      el.addEventListener('click', function(){
+        if(state.busy || state.generating) return;
+        $('chatInput').value = el.textContent;
+        sendPrompt();
+      });
+    });
+    $('tempRange').addEventListener('input', syncControls);
+    $('maxRange').addEventListener('input', syncControls);
+    $('soundBtn').addEventListener('click', function(){
+      soundOn = !soundOn;
+      try{ localStorage.setItem('veggie_sound', soundOn ? 'on' : 'off'); }catch(e){}
+      $('soundBtn').textContent = soundOn ? '🔊 ЗВУК' : '🔇 ТИХО';
+      if(soundOn) clickSound();
+    });
+    $('btnReset').addEventListener('click', function(){
+      if(state.busy) return;
+      $('confirmModal').classList.remove('hidden');
+    });
+    $('btnCancelReset').addEventListener('click', function(){
+      $('confirmModal').classList.add('hidden');
+    });
+    $('btnConfirmReset').addEventListener('click', function(){
+      $('confirmModal').classList.add('hidden');
+      if(!bridge){ toast('Это предпросмотр.', 'err'); return; }
+      bridge.resetAll();
+    });
+    $('btnSuccessClose').addEventListener('click', function(){
+      $('successModal').classList.add('hidden');
+    });
+    $('opModal').addEventListener('click', function(e){ if(e.target === $('opModal')) return; });
+    try{
+      var saved = localStorage.getItem('veggie_sound');
+      if(saved === 'off'){ soundOn = false; $('soundBtn').textContent = '🔇 ТИХО'; }
+    }catch(e){}
+    syncControls();
+    connect();
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
